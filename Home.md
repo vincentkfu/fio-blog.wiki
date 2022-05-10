@@ -1,4 +1,8 @@
-Welcome to the fio blog!
+Welcome to my fio blog!
+
+Fio is widely used across the storage industry but relatively little written
+material about it exists. Here are some blog posts that may be useful to fio
+users and developers.
 
 | Date | Title |
 |------|-------|
