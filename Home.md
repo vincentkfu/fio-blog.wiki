@@ -8,4 +8,5 @@ users and developers.
 |------|-------|
 2022-05-06 | [[fio testing]]
 2022-05-25 | [[Detecting steady state with fio]]
+2022-06-08 | [[How does fio measure latency]]
 
