@@ -5,7 +5,8 @@ measurements can be, it is useful to have a clear understanding of how exactly
 fio measures latency.
 
 Fio reports up to three latency measurements. The table below lists them and
-paraphrases the description from the [documentation](https://fio.readthedocs.io/en/latest/fio_doc.html#interpreting-the-output).
+paraphrases the descriptions from the
+[documentation](https://fio.readthedocs.io/en/latest/fio_doc.html#interpreting-the-output).
 
 |Measurement|Abbreviation|Description|
 | -- | -- | -- |
@@ -14,9 +15,10 @@ paraphrases the description from the [documentation](https://fio.readthedocs.io/
 |Total latency|lat|time from when the I/O was created to when it was completed|
 
 How does fio actually compute these measurements? This discussion will be based
-on fio 3.30. The starting point for latency measurement is `struct io_u` which
-fio uses to keep track of information for each I/O unit created.  The first two
-members of this structure are timestamps `start_time` and `issue_time`:
+on [fio 3.30](https://github.com/axboe/fio/tree/fio-3.30). The starting point
+for latency measurement is `struct io_u` which fio uses to keep track of
+information for each I/O unit created.  The first two members of this structure
+are timestamps `start_time` and `issue_time`:
 
 ~~~
 /*
@@ -32,7 +34,7 @@ struct io_u {
 These timestamps are used in a straightforward way to calculate the three
 latency measurements:
 
-[[https://github.sec.samsung.net/vincent-fu/fio-blog/blob/main/0002-latency/fio-latency-definitions.png|alt=Figure 1 Fio latency definitions]]
+[[https://github.com/vincentkfu/fio-blog/blob/main/0002-latency/fio-latency-definitions.png|alt=Figure 1 Fio latency definitions]]
 
 * Submission latency is the difference between `issue_time` and `start_time`.
 * Completion latency is the difference between completion time and `issue_time`.
@@ -67,7 +69,7 @@ do_io
             io_completed
                account_io_completion	# calculate completion and total latency
 ~~~
-    
+
 When fio's main I/O worker function `do_io()` creates an I/O for submission, it
 calls `get_io_u()` which sets the `io_u`'s `start_time` member. After some
 housekeeping related to error handling and verification, `io_u_submit()` calls
@@ -118,9 +120,9 @@ do_io
 
 Once the `io_u` is initialized fio does some housekeeping and then records the
 `io_u`'s `issue_time` shortly before handing off the I/O to the synchronous
-ioengine's queue handler. Notice that `issue_time` was recorded here *before* calling
+ioengine's queue handler. Notice that `issue_time` is recorded *before* calling
 the ioengine's queue function whereas for asynchronous ioengines `issue_time`
-is recorded *after* the call to queue (and potentially a call to the ioengine's
+is recorded *after* the call to queue (and if it exists a call to the ioengine's
 commit). After the synchronous ioengine has submitted the I/O to the operating
 system and control has returned to fio, execution reaches `io_queue_event()`.
 Then eventually `init_icd()` is called to record a completion time stamp and
@@ -140,7 +142,7 @@ The diagram below summarizes fio's latency measurement pathways. It contains
 the main branches for the different paths and illustrates the different points
 where timestamps are recorded and latencies calculated.
 
-[[https://github.sec.samsung.net/vincent-fu/fio-blog/blob/main/0002-latency/fio-latency.png|alt=Figure 2 Fio latency summary]]
+[[https://github.com/vincentkfu/fio-blog/blob/main/0002-latency/fio-latency.png|alt=Figure 2 Fio latency summary]]
 
 ## Observations
 1. For asynchronous ioengines with commit functions, `issue_time` is actually
@@ -219,3 +221,9 @@ convey instead that *submission* latency is very close to zero.
    fio's codebase. While writing this blog post it was very helpful to use
 cscope to be able to quickly see all of the places where `start_time` and
 `issue_time` were touched.
+
+6. How is latency measured with options like io_uring's
+   [`sqthread_poll`](https://fio.readthedocs.io/en/latest/fio_doc.html#cmdoption-arg-sqthread-poll)?
+This option has a polling thread in the kernel monitor the submission queue for
+new requests. We should think about how to handle this case appropriately for
+submission latency measurement and confirm that fio is doing the right thing.
