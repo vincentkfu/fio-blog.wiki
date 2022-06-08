@@ -4,6 +4,9 @@ Fio is widely used across the storage industry but relatively little written
 material about it exists. Here are some blog posts that may be useful to fio
 users and developers.
 
+Please let me know about any errors or omissions and feel free to share your
+feedback.
+
 | Date | Title |
 |------|-------|
 2022-05-06 | [[fio testing]]
