@@ -55,9 +55,9 @@ do_io
          io_ops->queue			# call ioengine's queue()
          td_io_commit 			# if submission batch size met
             io_ops->commit		# if ioengine's commit() is defined
-               fill issue_time
-               io_u_queued		# record submission latency only for ioengines *with* commit function
-         fill issue_time
+               record issue_time	# not all async ioengines do this
+               io_u_queued		# record submission latency for ioengines recording issue_time
+         record issue_time
    io_queue_event
       io_u_queued			# record submission latency only for ioengines *without* commit function
    wait_for_completions			# only called when it is time to begin reaping I/O
@@ -77,19 +77,28 @@ housekeeping related to error handling and verification, `io_u_submit()` calls
 function. Asynchronous ioengines have either a two-step queue and commit I/O
 submission process or they submit I/Os with a single-step queue function call.
 
+### Asynchronous ioengines with commit functions (updated)
 For asynchronous ioengines with commit functions (e.g., io_uring, libaio), the
 commit function is called to actually submit the I/O to the operating system.
-Once this is done, the `io_u`'s `issue_time` is recorded. The ioengine is also
-responsible for calling `io_u_queued()` to calculate and record the submission
-latency measurement. If the batch submit size is greater than one, multiple
-I/Os may be queued before the ioengine's commit function is called.
+For the io_uring, io_uring_cmd, and libaio ioengines, the `io_u`'s `issue_time`
+is then recorded. These ioengines also call `io_u_queued()` to calculate and
+record the submission latency measurement. If the batch submit size is greater
+than one, multiple I/Os may be queued before the ioengine's commit function is
+called.
 
+However, some asynchronous ioengines with commit functions do not set
+`issue_time` within their commit functions (e.g., nfs, null, rdma). These
+ioengines have issue_time recorded within `td_io_queue()`. Also, submission
+latency is not calculated or reported for these ioengines.
+
+### Asynchronous ioengines without commit functions (updated)
 For asynchronous ioengines without commit functions, where submission is
 accomplished in a single step in the ioengine's queue function (e.g., rados,
-rbd), submission latency is calculated in a slightly different way. The
-`io_u`'s `issue_time` is recorded within `td_io_queue()` and eventually the
-submission latency measurement is calculated and recorded within
-`io_u_queued()`.
+rbd, windowsaio, xvnme), submission latency is calculated in a slightly
+different way. The `io_u`'s `issue_time` is recorded within `td_io_queue()` (in
+the same way as this is done for ioengines with commit functions that do not
+record `issue_time`) and eventually the submission latency measurement is
+calculated and recorded within `io_u_queued()`.
 
 When it is time to begin checking for I/O completions, inside `do_io()`'s main
 loop is a call to the aptly named `wait_for_completions()`. This sets off a
@@ -109,7 +118,7 @@ do_io
   get_io_u			# start_time set
   io_u_submit
     td_io_queue
-      fill issue_time
+      record issue_time
       io_ops->queue		# call ioengine's queue()
   io_queue_event
     io_u_sync_complete
@@ -137,21 +146,25 @@ only encompasses fio's housekeeping activities. Also note that the above call
 tree describes only the most common case where there are no errors and a
 request is fully completed.
 
-## Summary
+## Summary (updated)
 The diagram below summarizes fio's latency measurement pathways. It contains
 the main branches for the different paths and illustrates the different points
-where timestamps are recorded and latencies calculated.
+where timestamps are recorded and latencies calculated. This diagram has been
+updated to include the two outcomes for asynchronous ioengines with commit
+functions that do and do not record `issue_time`.
 
 [[https://github.com/vincentkfu/fio-blog/blob/main/0002-latency/fio-latency.png|alt=Figure 2 Fio latency summary]]
 
 ## Observations
-1. For asynchronous ioengines with commit functions, `issue_time` is actually
+1. (Updated) For io_uring, io_uring_cmd, and libaio, `issue_time` is actually
    assigned twice, once inside the ioengine code and a second time inside
 `td_io_queue()`. This appears to be unintentional and I will be submitting a
-patch to clean this up. Based on how submission, completion, and total latency
-are calculated the sum of mean submission latency and mean completion latency
-should be equal to the mean total latency, but if fio sets `issue_time` twice
-then this equality does not hold.
+patch to clean this up.
+
+Based on how submission, completion, and total latency are calculated the sum
+of mean submission latency and mean completion latency should be equal to the
+mean total latency, but if fio sets `issue_time` twice then this equality does
+not hold.
 
 The listing below is the result of issuing a single I/O, and when we evaluate
 the relationship among submission, completion, and total latency we see that
