@@ -87,7 +87,7 @@ than one, multiple I/Os may be queued before the ioengine's commit function is
 called.
 
 However, some asynchronous ioengines with commit functions do not set
-`issue_time` within their commit functions (e.g., nfs, null, rdma). These
+`issue_time` within their commit functions (e.g., nfs, null). These
 ioengines have issue_time recorded within `td_io_queue()`. Also, submission
 latency is not calculated or reported for these ioengines.
 
@@ -145,6 +145,65 @@ synchronous ioengines because it is not reported and submission latency would
 only encompasses fio's housekeeping activities. Also note that the above call
 tree describes only the most common case where there are no errors and a
 request is fully completed.
+
+## Latency measurement for built-in ioengines
+
+The table below classifies each of the built-in ioengines by how latency is
+measured. Ioengines are either synchronous, asynchronous with no commit,
+asynchronous with commit and submission latency reported, or asynchronous with
+commit and submission latency not measured.
+
+|ioengine|Latency measurement|
+| -- | -- |
+| cpuio | sync |
+| dev-dax | sync |
+| dfs | async without commit |
+| e4defrag | sync |
+| exec | sync |
+| falloc | sync |
+| filecreate | sync |
+| filedelete | sync |
+| filestat | sync |
+| ftruncate | sync |
+| gfapi_async | async without commit |
+| gfapi | sync |
+| http | sync |
+| ime_psync | sync |
+| ime_psyncv | sync |
+| ime_aio | async with commit without slat |
+| io_uring | async with commit and slat |
+| io_uring_cmd | async with commit and slat |
+| libaio | async with commit and slat |
+| libcufile | sync |
+| libhdfs | sync |
+| libpmem | sync |
+| librpma_apm_client | async with commit and slat |
+| librpma_apm_server | sync |
+| librpma_gpspm_client | async with commit and slat |
+| librpma_gpspm_server | sync |
+| libzbc | sync |
+| mmap | sync |
+| mtd | sync |
+| nbd | async without commit |
+| net | sync |
+| netsplice | sync |
+| nfs | async with commit without slat |
+| null | async with commit without slat |
+| cpp_null | async with commit without slat |
+| pmemblk | sync |
+| posixaio | async without commit |
+| rados | async without commit |
+| rdma | async with commit and slat |
+| sg | sync |
+| solarisaio | async without commit |
+| splice | sync |
+| sync | sync |
+| psync | sync |
+| vsync | sync |
+| pvsync | sync |
+| pvsync2 | sync |
+| windowsaio | async without commit |
+| xnvme | async without commit |
 
 ## Summary (updated)
 The diagram below summarizes fio's latency measurement pathways. It contains
