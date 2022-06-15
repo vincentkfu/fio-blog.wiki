@@ -153,57 +153,262 @@ measured. Ioengines are either synchronous, asynchronous with no commit,
 asynchronous with commit and submission latency reported, or asynchronous with
 commit and submission latency not measured.
 
-|ioengine|Latency measurement|
-| -- | -- |
-| cpuio | sync |
-| dev-dax | sync |
-| dfs | async without commit |
-| e4defrag | sync |
-| exec | sync |
-| falloc | sync |
-| filecreate | sync |
-| filedelete | sync |
-| filestat | sync |
-| ftruncate | sync |
-| gfapi_async | async without commit |
-| gfapi | sync |
-| http | sync |
-| ime_psync | sync |
-| ime_psyncv | sync |
-| ime_aio | async with commit without slat |
-| io_uring | async with commit and slat |
-| io_uring_cmd | async with commit and slat |
-| libaio | async with commit and slat |
-| libcufile | sync |
-| libhdfs | sync |
-| libpmem | sync |
-| librpma_apm_client | async with commit and slat |
-| librpma_apm_server | sync |
-| librpma_gpspm_client | async with commit and slat |
-| librpma_gpspm_server | sync |
-| libzbc | sync |
-| mmap | sync |
-| mtd | sync |
-| nbd | async without commit |
-| net | sync |
-| netsplice | sync |
-| nfs | async with commit without slat |
-| null | async with commit without slat |
-| cpp_null | async with commit without slat |
-| pmemblk | sync |
-| posixaio | async without commit |
-| rados | async without commit |
-| rdma | async with commit and slat |
-| sg | sync |
-| solarisaio | async without commit |
-| splice | sync |
-| sync | sync |
-| psync | sync |
-| vsync | sync |
-| pvsync | sync |
-| pvsync2 | sync |
-| windowsaio | async without commit |
-| xnvme | async without commit |
+<table>
+ <tr>
+  <th></th>
+  <th colspan="2">Latency measurement</th>
+ </tr>
+ <tr>
+  <th>ioengine</th>
+  <th>sync</th>
+  <th>async</th>
+ </tr>
+ <tr>
+   <td>cpuio</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>dev-dax</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>dfs</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>e4defrag</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>exec</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>falloc</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>filecreate</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>filedelete</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>filestat</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>ftruncate</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>gfapi</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>gfapi_async</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>http</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>ime_psync</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>ime_psyncv</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>ime_aio</td>
+   <td></td>
+   <td>with commit, without slat</td>
+ </tr>
+ <tr>
+   <td>io_uring</td>
+   <td></td>
+   <td>with commit and slat</td>
+ </tr>
+ <tr>
+   <td>io_uring_cmd</td>
+   <td></td>
+   <td>with commit and slat</td>
+ </tr>
+ <tr>
+   <td>libaio</td>
+   <td></td>
+   <td>with commit and slat</td>
+ </tr>
+ <tr>
+   <td>libcufile</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>libhdfs</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>libpmem</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>librpma_apm_client</td>
+   <td></td>
+   <td>with commit and slat</td>
+ </tr>
+ <tr>
+   <td>librpma_apm_server</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>librpma_gpspm_client</td>
+   <td></td>
+   <td>with commit and slat</td>
+ </tr>
+ <tr>
+   <td>librpma_gpspm_server</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>libzbc</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>mmap</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>mtd</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>nbd</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>net</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>netsplice</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>nfs</td>
+   <td></td>
+   <td>with commit, without slat</td>
+ </tr>
+ <tr>
+   <td>null</td>
+   <td></td>
+   <td>with commit, without slat</td>
+ </tr>
+ <tr>
+   <td>cpp_null</td>
+   <td></td>
+   <td>with commit, without slat</td>
+ </tr>
+ <tr>
+   <td>pmemblk</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>posixaio</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>rados</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>rdma</td>
+   <td></td>
+   <td>with commit and slat</td>
+ </tr>
+ <tr>
+   <td>sg</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>solarisaio</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>splice</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>sync</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>psync</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>vsync</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>pvsync</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>pvsync2</td>
+   <td>sync</td>
+   <td></td>
+ </tr>
+ <tr>
+   <td>windowsaio</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+ <tr>
+   <td>xnvme</td>
+   <td></td>
+   <td>without commit</td>
+ </tr>
+</table>
 
 ## Summary (updated)
 The diagram below summarizes fio's latency measurement pathways. It contains
