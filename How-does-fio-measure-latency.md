@@ -77,7 +77,7 @@ housekeeping related to error handling and verification, `io_u_submit()` calls
 function. Asynchronous ioengines have either a two-step queue and commit I/O
 submission process or they submit I/Os with a single-step queue function call.
 
-### Asynchronous ioengines with commit functions (updated)
+### Asynchronous ioengines with commit functions
 For asynchronous ioengines with commit functions (e.g., io_uring, libaio), the
 commit function is called to actually submit the I/O to the operating system.
 For the io_uring, io_uring_cmd, and libaio ioengines, the `io_u`'s `issue_time`
@@ -91,7 +91,7 @@ However, some asynchronous ioengines with commit functions do not set
 ioengines have issue_time recorded within `td_io_queue()`. Also, submission
 latency is not calculated or reported for these ioengines.
 
-### Asynchronous ioengines without commit functions (updated)
+### Asynchronous ioengines without commit functions
 For asynchronous ioengines without commit functions, where submission is
 accomplished in a single step in the ioengine's queue function (e.g., rados,
 rbd, windowsaio, xvnme), submission latency is calculated in a slightly
@@ -410,7 +410,7 @@ commit and submission latency not measured.
  </tr>
 </table>
 
-## Summary (updated)
+## Summary
 The diagram below summarizes fio's latency measurement pathways. It contains
 the main branches for the different paths and illustrates the different points
 where timestamps are recorded and latencies calculated. This diagram has been
@@ -423,7 +423,11 @@ functions that do and do not record `issue_time`.
 1. (Updated) For io_uring, io_uring_cmd, and libaio, `issue_time` is actually
    assigned twice, once inside the ioengine code and a second time inside
 `td_io_queue()`. This appears to be unintentional and I will be submitting a
-patch to clean this up.
+patch to clean this up. Update: patches
+[1](https://github.com/axboe/fio/commit/4e7e78980ff32627e12b48d72496b701dd200a42)
+and
+[2](https://github.com/axboe/fio/commit/2b82135e42fc5872338ee16e16d317b16abfe308)
+were merged.
 
 Based on how submission, completion, and total latency are calculated the sum
 of mean submission latency and mean completion latency should be equal to the
@@ -479,20 +483,26 @@ if (!td_ioengine_flagged(td, FIO_SYNCIO) &&
 ~~~
 
 We should have a helper to identify when these ioengines are handling trim
-commands to make this code easier to read.
+commands to make this code easier to read. Update:
+[patch](https://github.com/axboe/fio/commit/d46b4565dfdaddbfdd91976a57b2564aa7a52f62)
+was merged.
 
 3. We should update the
    [documentation](https://fio.readthedocs.io/en/latest/fio_doc.html#interpreting-the-output)
 to make explicit that the timer begins counting when fio initializes an `io_u`.
 Submission latency for asynchronous ioengines is more than the time the
 operating system takes to queue an I/O. Submission latency also includes
-housekeeping that fio does.
+housekeeping that fio does. Update:
+[patch](https://github.com/axboe/fio/commit/13ddd98b2a70c55657f952096785ccc64479f0eb)
+was merged.
 
 4. The
    [documentation](https://fio.readthedocs.io/en/latest/fio_doc.html#interpreting-the-output)
 for *completion* latency says that it is very close to zero for synchronous
 ioengines. This appears to be a typographical error and is likely meant to
-convey instead that *submission* latency is very close to zero.
+convey instead that *submission* latency is very close to zero. Update:
+[patch](https://github.com/axboe/fio/commit/13ddd98b2a70c55657f952096785ccc64479f0eb)
+was merged.
 
 5. [cscope](http://cscope.sourceforge.net/) is immensely useful for navigating
    fio's codebase. While writing this blog post it was very helpful to use
