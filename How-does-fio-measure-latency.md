@@ -330,8 +330,8 @@ commit and submission latency not measured.
  </tr>
  <tr>
    <td>null</td>
-   <td></td>
-   <td>with commit, without slat</td>
+   <td>sync for qd 1</td>
+   <td>async for qd > 1: with commit, without slat</td>
  </tr>
  <tr>
    <td>cpp_null</td>
@@ -514,3 +514,12 @@ cscope to be able to quickly see all of the places where `start_time` and
 This option has a polling thread in the kernel monitor the submission queue for
 new requests. We should think about how to handle this case appropriately for
 submission latency measurement and confirm that fio is doing the right thing.
+
+7. Update since fio 3.30: The nfs ioengine was changed to eliminate its
+   unneeded commit function. So it now reports submission latency. Patch is
+[here](https://git.kernel.dk/cgit/fio/commit/?id=fbd4ab3846b65d0a2455a24ca5c1613d0ec3158a).
+
+8. Update since fio 3.30: The null ioengine when it is asynchronous due to a
+   queue depth greater than one was changed to record `issue_time` like the
+io_uring and libaio ioengines do. Patch is
+[here](https://git.kernel.dk/cgit/fio/commit/?id=56b6bc259faf70fa5b9ef9de41909df9f91e72c6).
