@@ -481,7 +481,14 @@ instructions before or after. On the 64-bit ARM architecture we had a recent
 fix for speculative execution: [link](https://github.com/axboe/fio/issues/1472).
 
 - Consider replacing the inline assembly code we have for `RDTSC` with
-  the `__rdtsc()` intrinsic: [discussion](https://github.com/axboe/fio/issues/1472).
+  the `__rdtsc()` intrinsic.
+
+- On the x86 platform fio checks for the invariant TSC flag and only uses the
+  CPU timestamp counter if this flag indicates that this counter is not
+affected by frequency scaling. The code checking this flag is
+[here](https://github.com/axboe/fio/blob/master/arch/arch-x86-common.h).
+Documentation for the CPUID call is
+[here](https://en.wikipedia.org/wiki/CPUID#EAX=80000007h:_Advanced_Power_Management_Information).
 
 # References
 
