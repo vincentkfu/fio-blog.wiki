@@ -1,3 +1,6 @@
+Adam Manzanares @nmtadam provided helpful feedback on an earlier draft of this
+post. All remaining errors and omissions are mine of course.
+
 Fio collects multiple timestamps for every single I/O (see [latency blog
 post](https://github.com/vincentkfu/fio-blog/wiki/How-does-fio-measure-latency])).
 Fio also keeps track of time for many other features (runtime, bandwidth/IOPS
