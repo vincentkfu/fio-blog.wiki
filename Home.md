@@ -9,6 +9,7 @@ feedback.
 
 | Date | Title |
 |------|-------|
+2023-06-15 | [[fio test coverage]]
 2023-05-04 | [[Periodic performance measurements]]
 2023-01-25 | [[fiograph]]
 2022-12-16 | [[fio WAF]]
