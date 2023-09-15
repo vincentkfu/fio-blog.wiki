@@ -9,6 +9,7 @@ feedback.
 
 | Date | Title |
 |------|-------|
+2023-09-19 | [[Fio end to end data protection part 1 background]]
 2023-06-15 | [[fio test coverage]]
 2023-05-04 | [[Periodic performance measurements]]
 2023-01-25 | [[fiograph]]
