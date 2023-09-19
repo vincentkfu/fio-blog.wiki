@@ -30,7 +30,7 @@ runtime=1m
 exec_postrun=echo "exec_postrun example"
 ```
 
-[[https://github.com/vincentkfu/fio-blog/blob/main/0008-fiograph/example.png]]
+![example](../blob/main/0008-fiograph/example.png?raw=true)
 
 Fio job files can be difficult for humans to parse because the sequencing of
 jobs can be easily missed. `fiograph` provides a display that graphically
@@ -270,7 +270,8 @@ numjobs=4
 ```
 
 </details>
-[[https://github.com/vincentkfu/fio-blog/blob/main/0008-fiograph/e4defrag2.png]]
+
+![e4defrag2](../blob/main/0008-fiograph/e4defrag2.png?raw=true)
 
 # Summary and notes
 I have found `fiograph` to be a useful tool and hope this discussion allows

@@ -45,7 +45,7 @@ the offending measurement dropped out. Note that the mean used to calculate the
 deviations only relies on the thirty measurements within the steady state
 window.
 
-[[https://github.com/vincentkfu/fio-blog/blob/main/0001-steadystate/Figure1.png|alt=Figure 1 IOPS Mean Deviation example]]
+![Figure 1 IOPS Mean Deviation example](../blob/main/0001-steadystate/Figure1.png?raw=true)
 
 The second steady state assessment strategy is to calculate the least squares
 regression slope within the steady state window. If the slope is sufficiently
@@ -62,7 +62,7 @@ shifting thirty-second window each second that the job continued to run. Seven
 seconds later, the linear regression slope was estimated at 1.24 and the job
 was terminated.
 
-[[https://github.com/vincentkfu/fio-blog/blob/main/0001-steadystate/Figure2.png|alt=Figure 2 Bandwidth Slope Example]]
+![Figure 2 Bandwidth Slope Example](../blob/main/0001-steadystate/Figure2.png?raw=true)
 
 Both the maximum mean deviation and slope metrics can be expressed as specific
 numerical values or as percentages of the mean IOPS or mean bandwidth. 

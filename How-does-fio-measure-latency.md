@@ -34,7 +34,7 @@ struct io_u {
 These timestamps are used in a straightforward way to calculate the three
 latency measurements:
 
-[[https://github.com/vincentkfu/fio-blog/blob/main/0002-latency/fio-latency-definitions.png|alt=Figure 1 Fio latency definitions]]
+![Figure 1 Fio latency definitions](../blob/main/0002-latency/fio-latency-definitions.png?raw=true)
 
 * Submission latency is the difference between `issue_time` and `start_time`.
 * Completion latency is the difference between completion time and `issue_time`.
@@ -417,7 +417,7 @@ where timestamps are recorded and latencies calculated. This diagram has been
 updated to include the two outcomes for asynchronous ioengines with commit
 functions that do and do not record `issue_time`.
 
-[[https://github.com/vincentkfu/fio-blog/blob/main/0002-latency/fio-latency.png|alt=Figure 2 Fio latency summary]]
+![Figure 2 Fio latency summary](../blob/main/0002-latency/fio-latency.png?raw=true)
 
 ## Observations
 1. (Updated) For io_uring, io_uring_cmd, and libaio, `issue_time` is actually

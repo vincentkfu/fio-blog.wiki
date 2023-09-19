@@ -8,7 +8,7 @@ more aesthetically pleasing and easier to browse as references to various
 sections are hyperlinked. Read the Docs even provides a pdf version to
 [download](https://readthedocs.org/projects/fio/downloads/).
 
-[[https://github.com/vincentkfu/fio-blog/blob/main/0004-fio-tips/fio-read-the-docs.png]]
+![online documentation](../blob/main/0004-fio-tips/fio-read-the-docs.png?raw=true)
 
 2. By default a given build of fio will always generate offsets for random I/O
    in a predictable sequence. This is because fio uses default seeds for its
