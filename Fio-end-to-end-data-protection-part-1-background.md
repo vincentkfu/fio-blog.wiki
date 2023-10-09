@@ -1,6 +1,7 @@
 This blog post is co-authored by [Ankit Kumar](mailto:ankit1455@gmail.com) and
 Vincent Fu. We are grateful to Klaus Jensen, Adam Manzanares, Jinhwan Park,
-Kanchan Joshi, and Krishna Kanth Reddy for their support and feedback.
+Kanchan Joshi, Krishna Kanth Reddy, and Dan Helmick for their support and
+feedback.
 
 Recently we
 [added](https://lore.kernel.org/fio/b4b031ef-d52c-4fa3-b5a0-a3175d83621d@kernel.dk/T/#t)
@@ -16,7 +17,7 @@ and describe related tools.
 E2EDP provides a means to assess data integrity from application to the NVM
 media and back to the application. This optional mechanism adds protection
 information to the logical block data that may be evaluated by the controller
-to assess the integrity of the logical block.
+and application to assess the integrity of the logical block data.
 
 # On-Device Format
 Five parameters characterize the on-device format for E2EDP. These are (1)
@@ -198,7 +199,8 @@ committing to NVM.
 
 For read commands both the logical block data and metadata are transferred from
 the device to the host buffer except when PRACT=1 and protection information
-size equals metadata size.
+size equals metadata size. When the metadata is transferred to the host, the
+application also may use it to check data integrity.
 
 ## Protection Information check (PRCHK)
 The PRCHK field consists of three bits that determine whether the controller
@@ -264,5 +266,5 @@ of this series will describe the recent contribution we made to fio that
 enables testing E2EDP.
 
 # Notes
-- The preceding is certainly not exhaustive in its coverage of E2EDP. For example, Storage Tag support was not included in fio's support for E2EDP and the discussion above does not include Storage Tags. We also omit discussion of protection information for fused operations, compare commands, and copy commands.
+- The preceding is certainly not exhaustive in its coverage of E2EDP. For example, Storage Tag support was not included in fio's support for E2EDP and the discussion above does not include Storage Tags. We also omit discussion of protection information for compare, copy, and zone append commands. These commands were not included when support for E2EDP was added to fio.
 - The NVMe specification documents are available in PDF format. If they were also available at https://nvmexpress.org in HTML format it would have been very helpful to link to relevant portions of the standard as they were discussed.
