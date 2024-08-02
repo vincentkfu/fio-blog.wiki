@@ -614,6 +614,7 @@ Run status group 0 (all jobs):
 </details>
 
 - For background on how fio uses the CPU clock for timing see [here](https://github.com/vincentkfu/fio-blog/wiki/How-does-fio-keep-time).
+- FreeBSD kernel developers encountered a similar CPU clock issue [here](https://lists.freebsd.org/pipermail/svn-src-head/2012-July/038992.html)
 - Intel 64 and IA-32 Architectures Software Developer Manuals: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html
 - AMD64 Architecture Programmer's Manual: https://www.amd.com/content/dam/amd/en/documents/processor-tech-docs/programmer-references/40332.pdf
 - https://en.wikipedia.org/wiki/Time_Stamp_Counter
