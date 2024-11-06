@@ -1,12 +1,14 @@
-I am grateful to Adam Manzanares for his support.
+I am grateful to Adam Manzanares and Klaus Jensen for their support.
 
 # A Performance Mystery
 
 Fio recently gained the ability to submit write zeroes commands to NVMe devices
 via the `io_uring_cmd` ioengine. It now also has an option to set the write
-zeroes command's DEAC bit which instructs the device to also deallocate the
-specified blocks after writing zeroes. This is basically equivalent to a trim
-command. Testing with the current
+zeroes command's DEAC bit which signals to the device that it should deallocate
+the specified blocks if the namespace is set up to return all zeroes when
+reading deallocated logical blocks.
+
+Testing with the current
 [tip](https://github.com/axboe/fio/commit/a191635ad42893a60d0a917b27e97e3fc73f7fee)
 of fio revealed that write zeroes performance with the DEAC bit set was
 actually _worse_ at higher queue depths. A simple queue depth 1 job with 16 MiB
