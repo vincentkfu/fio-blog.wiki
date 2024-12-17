@@ -312,6 +312,10 @@ ioengine](https://github.com/spdk/spdk/blob/master/examples/nvme/fio_plugin/READ
 The only difference is that `md_per_io_size` has a default of 0 for fio's
 `io_uring_cmd` ioengine and a default of 4096 in the SPDK external ioengine.
 
+For best performance ensure that the [ISA-L library](https://github.com/intel/isa-l)
+is installed and detected when building fio. Fio's source code includes CRC
+calculation functions, but ISA-L has optimized versions of these routines.
+
 ## Supported Protection Information Configurations
 Fio's E2EDP support does not include the full set of E2EDP options outlined in
 the NVMe specification. The table below lists the support status for
