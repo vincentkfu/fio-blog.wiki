@@ -9,6 +9,7 @@ feedback.
 
 | Date | Title |
 |------|-------|
+2026-06-18 | [[How does Fio use an RB tree for verify]]
 2025-06-30 | [[Verify overview]]
 2024-11-05 | [[How could write zeroes performance be worse at higher queue depths]]
 2024-07-29 | [[Clock test issue]]
